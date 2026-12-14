@@ -1,0 +1,68 @@
+/* AnDuc site styles. One file, no fonts or images from other sites. Colors and sizes come from the FrontDesk site drafts. */
+:root { --bg: #faf7f5; --card: #fff; --ink: #2b2522; --muted: #6f6560; --accent: #c2410c; --accent2: #9a3412; --line: #e8e0db; --soft: #fdf1ea; }
+@media (prefers-color-scheme: dark) { :root { --bg: #1c1917; --card: #292524; --ink: #f5f0ec; --muted: #b3aaa4; --accent: #fb923c; --accent2: #fdba74; --line: #44403c; --soft: #2f2420; } }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; overflow-wrap: break-word; }
+a { color: var(--accent2); }
+.wrap { max-width: 680px; margin: 0 auto; padding: 0 16px; }
+.site-head nav.top { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 14px 0; }
+.logo { font-weight: 800; font-size: 22px; letter-spacing: -0.5px; color: var(--ink); text-decoration: none; }
+.logo span { color: var(--accent); }
+.lang { display: flex; gap: 4px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
+.lang a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 999px; font-size: 15px; font-weight: 600; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.hero { padding: 24px 0 8px; }
+h1 { font-size: 32px; line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.5px; }
+h2 { font-size: 24px; margin: 40px 0 12px; }
+h3 { font-size: 18px; margin: 0 0 4px; }
+p { margin: 0 0 12px; }
+.lead { font-size: 19px; color: var(--muted); }
+.cta { display: inline-block; margin: 8px 0 4px; background: var(--accent); color: #fff; font-weight: 700; padding: 14px 20px; border-radius: 14px; text-decoration: none; }
+.small { font-size: 14px; color: var(--muted); }
+.mt { margin-top: 10px; }
+.grid { display: grid; gap: 10px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+.call { background: var(--soft); border-radius: 16px; padding: 16px; }
+.bubble { border-radius: 14px; padding: 10px 14px; margin: 8px 0; max-width: 92%; }
+.them { background: var(--card); border: 1px solid var(--line); }
+.anduc { background: var(--accent); color: #fff; margin-left: auto; }
+.who { font-size: 12px; opacity: 0.8; display: block; }
+.plans { display: grid; gap: 10px; }
+.plan { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+.plan.pick { border: 2px solid var(--accent); }
+.price { font-size: 30px; font-weight: 800; }
+.price small { font-size: 15px; font-weight: 500; color: var(--muted); }
+ul.ticks { padding-left: 0; list-style: none; margin: 8px 0 0; }
+ul.ticks li { padding-left: 24px; position: relative; margin: 4px 0; }
+ul.ticks li::before { content: "\2713"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+.promise { border-left: 4px solid var(--accent); padding: 10px 14px; background: var(--card); border-radius: 0 12px 12px 0; margin-top: 12px; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin: 8px 0; }
+summary { font-weight: 600; cursor: pointer; }
+details p { margin: 8px 0 0; }
+blockquote.consent { margin: 12px 0; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 0 12px 12px 0; padding: 12px 14px; }
+blockquote.consent p:last-child { margin-bottom: 0; }
+.sms { background: var(--soft); border-radius: 12px; padding: 10px 14px; margin: 8px 0; }
+
+/* Legal pages: both languages on the page, English first. */
+.doc { padding-bottom: 24px; }
+.doc h1 { font-size: 28px; line-height: 1.2; margin: 8px 0 8px; }
+.doc h2 { font-size: 22px; margin: 32px 0 8px; }
+.doc h3 { font-size: 18px; margin: 24px 0 6px; }
+.doc ul { padding-left: 20px; }
+.doc li { margin: 4px 0; }
+.updated { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+hr.lang-divider { border: 0; height: 1px; margin: 40px 0 8px; background: var(--line); }
+
+footer.site-foot { border-top: 1px solid var(--line); margin-top: 32px; padding: 24px 0 48px; color: var(--muted); font-size: 14px; }
+footer.site-foot p { margin: 0 0 8px; }
+
+@media (min-width: 640px) { h1 { font-size: 40px; } .doc h1 { font-size: 32px; } .plans { grid-template-columns: repeat(3, 1fr); } .grid { grid-template-columns: 1fr 1fr; } }
+
+/* CSS-only language switch on the home page (no scripts): English shows first, the
+   Tiếng Việt link (#vi) swaps to Vietnamese. Browsers without :has() show both. */
+@supports selector(:has(a)) {
+  .switch:not(:has(#vi:target)):not(:has(#vi :target)) #vi { display: none; }
+  .switch:has(#vi:target) #en, .switch:has(#vi :target) #en { display: none; }
+  .switch:has(#vi:target) .lang a[href="#vi"], .switch:has(#vi :target) .lang a[href="#vi"],
+  .switch:not(:has(#vi:target)):not(:has(#vi :target)) .lang a[href="#en"] { background: var(--ink); color: var(--bg); }
+}
